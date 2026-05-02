@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+.python-version
+
+# Environment / secrets
+.env
+.env.local
+
+# Pytest / mypy / coverage
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local model weights (downloaded at runtime, never committed)
+*.gguf
+*.bin
+*.safetensors
+models/
+
+# Vector DB persistence (regenerated from PDFs at runtime)
+vector_db/
+.chroma/
+
+# User-uploaded data — keep PDFs out of git for copyright reasons
+data/
+uploads/
+*.pdf
+!docs/**/*.pdf            # but allow docs/ illustrations if any
+
+# Gradio temp
+gradio_cached_examples/
+flagged/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/

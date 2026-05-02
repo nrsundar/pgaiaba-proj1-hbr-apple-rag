@@ -1,0 +1,30 @@
+# Core RAG stack
+langchain==0.3.27
+langchain-community==0.3.27
+langchain-huggingface==0.3.0
+langchain-text-splitters==0.3.10
+
+# Vector database
+chromadb==1.0.15
+
+# PDF parsing
+pymupdf==1.26.3
+
+# Token-based text splitting
+tiktoken==0.9.0
+
+# Local embeddings (sentence-transformers/all-MiniLM-L6-v2)
+sentence-transformers==3.3.1
+
+# Local LLM inference (Mistral-7B-Instruct-v0.2 GGUF)
+llama-cpp-python==0.3.2
+
+# Model downloads from the HF Hub (cached on disk)
+huggingface-hub==0.26.5
+
+# UI
+gradio==5.7.1
+
+# Plotting + tabular display (used by the EDA panel)
+pandas==2.2.3
+matplotlib==3.9.3

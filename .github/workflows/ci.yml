@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install lightweight test deps
+        # We deliberately install ONLY what's needed for the deterministic
+        # ingestion + retrieval tests. We do NOT install llama-cpp-python or
+        # download Mistral weights — that would add 4GB and ~5 min to CI for
+        # zero test coverage benefit (the LLM call is mocked / not exercised in tests).
+        run: |
+          pip install --upgrade pip
+          pip install \
+            langchain==0.3.27 \
+            langchain-community==0.3.27 \
+            langchain-huggingface==0.3.0 \
+            langchain-text-splitters==0.3.10 \
+            chromadb==1.0.15 \
+            pymupdf==1.26.3 \
+            tiktoken==0.9.0 \
+            sentence-transformers==3.3.1 \
+            pandas==2.2.3 \
+            pytest==8.3.4 \
+            ruff==0.8.2
+
+      - name: Lint with ruff
+        run: ruff check src tests
+
+      - name: Run tests
+        run: pytest -q
