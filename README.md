@@ -1,3 +1,22 @@
+---
+title: PDF RAG (Mistral)
+emoji: 📄
+colorFrom: blue
+colorTo: purple
+sdk: gradio
+sdk_version: 5.7.1
+app_file: app.py
+pinned: false
+license: mit
+tags:
+  - pgaiaba
+  - rag
+  - llm
+  - mistral
+  - langchain
+  - gradio
+---
+
 # RAG over a PDF — open-model edition
 
 Ask natural-language questions of any PDF document and get answers grounded in the source, with page-level citations. Runs entirely on open-source models — no OpenAI key, no API calls leaving the host.
