@@ -20,7 +20,7 @@ sentence-transformers==3.3.1
 llama-cpp-python==0.3.2
 
 # Model downloads from the HF Hub (cached on disk)
-huggingface-hub==0.26.5
+huggingface-hub>=0.30.2
 
 # UI
 gradio==5.7.1
